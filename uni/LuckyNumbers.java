@@ -1,3 +1,4 @@
+
 public class LuckyNumbers {
     
     private static int sumOfDigits(int num){

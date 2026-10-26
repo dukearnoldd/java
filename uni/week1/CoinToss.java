@@ -1,5 +1,3 @@
-package uni.week1;
-
 public class CoinToss {
     public static void main(String[] args) {
         int randomNum = (int)(Math.random() * 2);
