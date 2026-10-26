@@ -1,4 +1,4 @@
-import java.lang.Math;
+package uni.week1;
 
 public class CoinToss {
     public static void main(String[] args) {
