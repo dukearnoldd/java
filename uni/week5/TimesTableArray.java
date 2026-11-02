@@ -2,6 +2,7 @@ public class TimesTableArray {
     public static void main(String[] args) {
         int size = 12;
         int number = 5;
+        // can change the above for diffrent times tables 
         int[] timesTable = getTimesTable(size, number);
         printArray(timesTable);
     }
