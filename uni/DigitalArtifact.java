@@ -2,9 +2,11 @@
 // User welcome
 // Asks user how long they want to save for a car 
 // Ask user how much they want to save yearly 
-// Calculates total funds user can have to purchase a car
+// Calculates total funds user can have to purchase a car (with compound interest)
 // added a switch function to select cars
 // added user input validation (years 1-60, savings £5-£10,000, menu choice 1-4)
+// added 4% yearly interest on savings with a year-by-year breakdown
+// added a note telling the user the interest rate is approximate
 
 import java.util.Scanner;
 
@@ -13,6 +15,9 @@ public class DigitalArtifact {
     public static void main(String[] args) {
 
         Scanner input = new Scanner(System.in);
+
+        // Assumed yearly savings interest rate (4%)
+        final double INTEREST_RATE = 0.04;
 
         // 1. Welcome message
         System.out.println("Welcome user!");
@@ -60,13 +65,29 @@ public class DigitalArtifact {
             }
         }
 
-        // 4. Calculate the total budget
-        double totalBudget = years * savedPerYear;
+        // 4. Calculate the total budget with interest, year by year
+        // Deposit is added at the start of each year, then interest is applied
+        double balance = 0;
+
+        System.out.println();
+        System.out.printf("Note: this calculation uses an approximate savings interest rate of %.0f%% per year.%n", INTEREST_RATE * 100);
+        System.out.println("Real rates vary between accounts and can change over time, so treat these figures as an estimate.");
+        System.out.println();
+        System.out.println("Year-by-year balance:");
+
+        for (int year = 1; year <= years; year++) {
+            balance = (balance + savedPerYear) * (1 + INTEREST_RATE);
+            System.out.printf("Year %d: £%.2f%n", year, balance);
+        }
+
+        double totalSaved = years * savedPerYear;
+        double interestEarned = balance - totalSaved;
 
         // 5. Show the result
         System.out.println();
-        System.out.println("If you save £" + savedPerYear + " a year for " + years + " years,");
-        System.out.println("your total budget for a car is £" + totalBudget);
+        System.out.printf("If you save £%.2f a year for %d years,%n", savedPerYear, years);
+        System.out.printf("you will have paid in £%.2f and earned an estimated £%.2f in interest.%n", totalSaved, interestEarned);
+        System.out.printf("Your estimated total budget for a car is £%.2f%n", balance);
 
         // 6. Show the car type menu
         System.out.println();
@@ -118,5 +139,7 @@ public class DigitalArtifact {
         System.out.println("You have chosen: " + carType);
 
         input.close();
+
+        
     }
 }
