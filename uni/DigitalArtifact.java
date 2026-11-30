@@ -4,9 +4,10 @@
 // Ask user how much they want to save yearly 
 // Calculates total funds user can have to purchase a car (with compound interest)
 // added a switch function to select cars
-// added user input validation (years 1-60, savings £5-£10,000, menu choice 1-4)
+// added user input validation (years 1-10, savings £5-£10,000, menu choice 1-4)
 // added 4% yearly interest on savings with a year-by-year breakdown
 // added a note telling the user the interest rate is approximate
+// added a finance bracket based on the user's estimated total budget
 
 import java.util.Scanner;
 
@@ -23,20 +24,20 @@ public class DigitalArtifact {
         System.out.println("Welcome user!");
         System.out.println();
 
-        // 2. Ask how many years they want to save for (must be 1-60)
+        // 2. Ask how many years they want to save for (must be 1-10)
         int years = 0;
         boolean validYears = false;
 
         while (!validYears) {
-            System.out.print("How many years do you want to save for a car? (1-60) ");
+            System.out.print("How many years do you want to save for a car? (1-10) ");
 
             if (input.hasNextInt()) {
                 years = input.nextInt();
 
-                if (years >= 1 && years <= 60) {
+                if (years >= 1 && years <= 10) {
                     validYears = true;
                 } else {
-                    System.out.println("Invalid input. Years must be between 1 and 60.");
+                    System.out.println("Invalid input. Years must be between 1 and 10.");
                 }
             } else {
                 System.out.println("Invalid input. Please enter a whole number.");
@@ -89,7 +90,21 @@ public class DigitalArtifact {
         System.out.printf("you will have paid in £%.2f and earned an estimated £%.2f in interest.%n", totalSaved, interestEarned);
         System.out.printf("Your estimated total budget for a car is £%.2f%n", balance);
 
-        // 6. Show the car type menu
+        // 6. Work out and show the finance bracket
+        // Brackets: 0-5k, 5-10k, then steps of 10k (10-20k, 20-30k ... up to 150k)
+        System.out.println();
+
+        if (balance < 5000) {
+            System.out.println("Your finance bracket is: £0 - £5,000");
+        } else if (balance < 10000) {
+            System.out.println("Your finance bracket is: £5,000 - £10,000");
+        } else {
+            int lowerBound = (int) (balance / 10000) * 10000;
+            int upperBound = lowerBound + 10000;
+            System.out.printf("Your finance bracket is: £%,d - £%,d%n", lowerBound, upperBound);
+        }
+
+        // 7. Show the car type menu
         System.out.println();
         System.out.println("What type of car would you like?");
         System.out.println("1. Family car");
@@ -97,7 +112,7 @@ public class DigitalArtifact {
         System.out.println("3. Sports car");
         System.out.println("4. Everyday car");
 
-        // 7 & 8. Ask for a choice (1-4) and repeat until it is valid
+        // 8 & 9. Ask for a choice (1-4) and repeat until it is valid
         String carType = "";
         boolean validChoice = false;
 
@@ -134,12 +149,10 @@ public class DigitalArtifact {
             }
         }
 
-        // 9. Show the chosen car type
+        // 10. Show the chosen car type
         System.out.println();
         System.out.println("You have chosen: " + carType);
 
         input.close();
-
-        
     }
 }
