@@ -1,0 +1,41 @@
+// Holds the savings details and does the interest calculation
+
+public class Saver {
+
+    private int years;
+    private double savedPerYear;
+    private double interestRate;
+
+    // Constructor: runs when you write new Saver(...)
+    public Saver(int years, double savedPerYear, double interestRate) {
+        this.years = years;
+        this.savedPerYear = savedPerYear;
+        this.interestRate = interestRate;
+    }
+
+    // Returns the balance at the end of each year (index 0 = year 1)
+    public double[] getYearlyBalances() {
+        double[] balances = new double[years];
+        double balance = 0;
+
+        for (int i = 0; i < years; i++) {
+            balance = (balance + savedPerYear) * (1 + interestRate);
+            balances[i] = balance;
+        }
+        return balances;
+    }
+
+    // Final balance after all the years
+    public double calculateBalance() {
+        double[] balances = getYearlyBalances();
+        return balances[years - 1];
+    }
+
+    public double getTotalSaved() {
+        return years * savedPerYear;
+    }
+
+    public double getInterestEarned() {
+        return calculateBalance() - getTotalSaved();
+    }
+}
