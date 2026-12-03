@@ -1,3 +1,5 @@
+package model;
+
 // Holds the savings details and does the interest calculation
 
 public class Saver {
@@ -31,10 +33,12 @@ public class Saver {
         return balances[years - 1];
     }
 
+    // Total money paid in (no interest)
     public double getTotalSaved() {
         return years * savedPerYear;
     }
 
+    // Interest earned = final balance minus what was paid in
     public double getInterestEarned() {
         return calculateBalance() - getTotalSaved();
     }
