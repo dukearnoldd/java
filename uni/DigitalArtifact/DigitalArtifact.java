@@ -15,7 +15,6 @@
 // moved the finance bracket and affordable cars list into their own methods
 
 import java.util.Scanner;
-
 import model.Car;
 import model.Saver;
 

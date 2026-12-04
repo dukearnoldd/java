@@ -27,8 +27,14 @@ public class Saver {
         return balances;
     }
 
-    // Final balance after all the years
+        // Final balance after all the years
     public double calculateBalance() {
+        // With 0 years there is no money saved, and balances[years - 1]
+        // would try to read balances[-1] and crash, so return 0 instead
+        if (years == 0) {
+            return 0;
+        }
+
         double[] balances = getYearlyBalances();
         return balances[years - 1];
     }
