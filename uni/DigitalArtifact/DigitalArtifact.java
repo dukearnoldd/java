@@ -161,7 +161,7 @@ public class DigitalArtifact {
 
     // Asks a question and keeps asking until the user types a whole number between min and max.
     // Used for the years question and the car menu, so the checking code is only written once.
-    public static int readInt(Scanner input, String question, int min, int max) {
+       public static int readInt(Scanner input, String question, int min, int max) {
         while (true) {
             System.out.print(question);
 
@@ -169,6 +169,7 @@ public class DigitalArtifact {
                 int number = input.nextInt();
 
                 if (number >= min && number <= max) {
+                    input.nextLine(); // clear anything else typed on the same line
                     return number;
                 } else {
                     System.out.println("Invalid input. Please enter a number from " + min + " to " + max + ".");
@@ -189,6 +190,7 @@ public class DigitalArtifact {
                 double number = input.nextDouble();
 
                 if (number >= min && number <= max) {
+                    input.nextLine(); 
                     return number;
                 } else {
                     System.out.printf("Invalid input. Please enter a number from %.0f to %.0f.%n", min, max);
