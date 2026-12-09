@@ -23,3 +23,6 @@
 2026-10-26  changing the public class to run properly
 2026-10-26  file managment
 2026-10-26  changes to the restrucuting
+
+GitHub repository
+https://github.com/dukearnoldd/java/tree/master/uni/DigitalArtifact
