@@ -1,0 +1,14 @@
+﻿2026-12-07  Fix readDouble missing nextLine, tidy formatting and README
+2026-12-04  Fix TC-042, add README and testing evidence (in progress)
+2026-12-03  Move Saver and Car into model package and split output into methods
+2026-12-03  Add run again loop and affordable car list
+2026-11-30  Add Saver class (OOP) to handle savings calculation and updated files and folders
+2026-11-30  added a bracketing system that puts user into a finance bracket that will allow thw system to pull cars based on how much the user has saved, also made the scope more managable. max 10 years and max ┬ú10,000 so then the finnal amount will be managable to code
+2026-11-19  Added a 4% yearly interest rate so the final budget is a better estimate, and a year-by-year breakdown showing the balance after each year.
+2026-11-19  / added user input validation (years 1-60, savings ┬ú5-┬ú10,000, menu choice 1-4)
+2026-11-12  added a switch function to select typ of car + updated function list
+2026-11-12  updated initial notes as scope was too far out of reach + made code neater and easier to view
+2026-11-12  started the initial finance calculator to see how much money a user could save based on inputted values
+2026-11-09  added function list to my file, keeps the structure clear and concise
+2026-11-09  file managment, creation of digital artifact
+

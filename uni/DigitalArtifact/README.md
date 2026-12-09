@@ -60,19 +60,34 @@ Two tests found real bugs, which were fixed and retested.
 Before the fix, the JUnit test failed with ArrayIndexOutOfBoundsException, because
 calculateBalance() tried to read balances[-1]:
 
-![TC-042 before](screenshots/TC-042-before.png)
+![TC-042 before](EvidencePictures/TC-042/TC-042Before.png)
 
 After adding a check that returns 0 when years is 0, all 5 tests pass:
 
-![TC-042 after](screenshots/TC-042-after.png)
+![TC-042 after](EvidencePictures/TC-042/TC-042After.png)
 
 ### TC-010: two numbers on one line answered the next question
 Before the fix, typing "5 1000" at the years question skipped the savings question
 and used 1000 as the savings amount:
 
-![TC-010 before](screenshots/TC-010-before.png)
+![TC-010 before result](EvidencePictures/TC-010/TC-010BeforeResult.png)
 
-After adding input.nextLine() to readInt and readDouble, the program waits for the
-savings answer. 500 was entered and used, and the extra 1000 was ignored:
+This happened because readInt used nextInt(), which only reads the first number
+and leaves the rest of the line for the next question:
 
-![TC-010 after](screenshots/TC-010-after.png)
+![TC-010 before code](EvidencePictures/TC-010/TC-010BeforeCode.png)
+
+The fix was to add input.nextLine() to readInt and readDouble, which clears the
+rest of the line after a valid number is read:
+
+![TC-010 after code](EvidencePictures/TC-010/TC-010AfterCode.png)
+
+After the fix, the program waits for the savings answer. 500 was entered and
+used, and the extra 1000 was ignored:
+
+![TC-010 after result](EvidencePictures/TC-010/TC-010AfterResult.png)
+
+
+
+## GitHub Repository 
+https://github.com/dukearnoldd/java/tree/master/uni/DigitalArtifact
